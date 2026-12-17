@@ -97,17 +97,14 @@ const exceptions: ExceptionEntry[] = [
   //   Horizontal buttons stack
   ".horizontal-buttons-stack-container",
   // Camera Gallery Card (https://github.com/TheScubaDiver/camera-gallery-card)
-  //   The preview flips through the media on a horizontal swipe, through pointer handlers, even
-  //   when nothing overflows: hence no scrollDependent. Live mode reuses it for panning a zoomed
-  //   stream and for the PTZ joystick. The overlay is the fullscreen viewer, where a zoomed image
-  //   is panned. The thumbnail strip scrolls natively, horizontally or vertically. The classes are
-  //   generic, hence the host gate. Don't widen this to the whole card: its toolbar and filters
-  //   are not gesture surfaces and must keep navigating.
-  { selector: ".preview, .img-fs-overlay",
+  //   Only the gesture surfaces. The preview flips through the media on a horizontal swipe; live
+  //   mode reuses it for panning a zoomed stream and for the PTZ joystick. The overlay is the
+  //   fullscreen viewer, where a zoomed image is panned. A thumbnail is deleted by swiping it to
+  //   the left, also in the vertical layout, which never overflows horizontally: hence no
+  //   scrollDependent. The classes are generic, hence the host gate. Don't widen this to the whole
+  //   card: its toolbar and filters are not gesture surfaces and must keep navigating.
+  { selector: ".preview, .img-fs-overlay, .tthumbs",
     host: "camera-gallery-card" },
-  { selector: ".tthumbs",
-    host: "camera-gallery-card",
-    scrollDependent: true },
   // Clock Weather Card (https://github.com/pkissling/clock-weather-card)
   //   Only the forecast strip: it scrolls natively, and only when its items don't fit. The class
   //   is generic, hence the host gate.
